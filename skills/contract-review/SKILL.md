@@ -48,7 +48,7 @@ Call `get_review` with the `review_id`. It returns the review's status, its find
 contract text and any proposed amendment.
 
 - `finding_status` defaults to `"issue"`. Use `"all"` to include passed checks.
-- `severity` filters issues to `"high"`, `"medium"` or `"low"`.
+- `severity` filters issues to `"major"`, `"minor"` or `"info"`, the words the Wordsmith app uses.
 - Pass the returned `cursor` to read the next page.
 
 ## 5. Produce a redline
@@ -72,6 +72,6 @@ customer:
 2. `find_resources(kind="playbook", query="NDA")` returns the playbook `pb_456`.
 3. `review_document(type="playbook", playbook_id="pb_456", file_ids=["f_123"], party="the Customer")`
    returns an `operation_id`; `get_operation` returns `review_id: "rv_789"`.
-4. `get_review(review_id="rv_789", severity="high")` lists the high-severity issues.
+4. `get_review(review_id="rv_789", severity="major")` lists the major issues.
 5. `update_review(review_id="rv_789", action="generate_redline", finding_ids=[...])` returns the
    redline's `file_id`.

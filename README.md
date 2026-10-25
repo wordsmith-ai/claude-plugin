@@ -24,7 +24,7 @@ your Wordsmith agents, tasks, reports, sharing and usage. See the [Wordsmith MCP
 2. The first time Claude calls a Wordsmith tool, Claude asks you to connect. Sign in to Wordsmith and
    approve the access listed on the consent screen.
 3. Ask Claude for a task, for example: "Review the attached NDA against our NDA playbook, acting for the
-   customer, and give me a redline of the high-severity issues."
+   customer, and give me a redline of the major issues."
 
 You can disconnect at any time from Claude's connector settings.
 
