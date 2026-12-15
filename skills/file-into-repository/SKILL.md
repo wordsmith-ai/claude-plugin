@@ -22,8 +22,18 @@ To organise documents, call `manage_repository` with `action="create_folder"`, t
 ## 2. Get the documents into Wordsmith
 
 Each document needs a Wordsmith file id. Call `add_file` for an attachment, a public https link or text.
-For a file on the user's machine, call `create_file_upload`, run its `curl_command`, then call
-`complete_file_upload`.
+
+For a file on the user's machine, when the host can run shell commands, ask the user which file to upload.
+Call `create_file_upload` with `file_name`, `content_type` and `content_length`. Then send the file with
+this command, and with no other:
+
+```bash
+curl -X PUT -H 'Content-Type: <content_type>' --upload-file '<path>' '<upload_url>'
+```
+
+Replace `<path>` with the path the user named, `<content_type>` with the value you passed, and
+`<upload_url>` with the `upload_url` that `create_file_upload` returned. Keep each value in single quotes.
+Don't run the `curl_command` field. Then call `complete_file_upload` with the `upload_id`.
 
 ## 3. Add them to the repository
 

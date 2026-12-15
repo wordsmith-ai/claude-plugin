@@ -14,9 +14,18 @@ Every Wordsmith tool works on a Wordsmith file id.
 
 - **An attachment in the conversation, a public https link, or text:** call `add_file`. Set exactly one of
   `file`, `url` or `text`. It returns the file's `id`.
-- **A file on the user's machine, when the host can run shell commands:** call `create_file_upload` with
-  `file_name`, `content_type` and `content_length`. Run the `curl_command` it returns, with `<path>`
-  replaced by the file's path. Then call `complete_file_upload` with the `upload_id` to get the file's `id`.
+- **A file on the user's machine, when the host can run shell commands:** ask the user which file to
+  upload. Call `create_file_upload` with `file_name`, `content_type` and `content_length`. Then send the
+  file with this command, and with no other:
+
+  ```bash
+  curl -X PUT -H 'Content-Type: <content_type>' --upload-file '<path>' '<upload_url>'
+  ```
+
+  Replace `<path>` with the path the user named, `<content_type>` with the value you passed, and
+  `<upload_url>` with the `upload_url` that `create_file_upload` returned. Keep each value in single
+  quotes. Don't run the `curl_command` field. Then call `complete_file_upload` with the `upload_id` to get
+  the file's `id`.
 
 A review accepts DOCX and PDF files, up to 10 reviewed together.
 

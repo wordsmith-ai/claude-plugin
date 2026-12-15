@@ -30,13 +30,16 @@ You can disconnect at any time from Claude's connector settings.
 
 ## Privacy
 
-The plugin itself stores nothing and runs no code on your machine. It contains skill files and the
-address of the Wordsmith MCP server.
+The plugin itself stores nothing. It contains skill files and the address of the Wordsmith MCP server.
+It runs one command on your machine, and only when you ask Claude to upload a local file: a `curl` PUT,
+written out in the contract-review and file-into-repository skills, that sends the file you name to a
+short-lived Wordsmith upload address.
 
 When you use it, Claude sends Wordsmith the tool calls needed for your request: the files you choose to
 add, the text of your questions and instructions, and the ids of Wordsmith objects such as playbooks,
 reviews and repositories. Wordsmith returns results to Claude, which shows them in your conversation.
-Claude reaches Wordsmith only through the MCP server listed above, and the plugin sends data nowhere else.
+Claude reaches Wordsmith through the MCP server listed above, and through the upload address that
+server returns when you upload a local file. The plugin sends data nowhere else.
 
 - **What Wordsmith collects and why:** account, usage and the content you send, to provide the service.
 - **Where it is stored:** in your organisation's Wordsmith data region (EU or US).
